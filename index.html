@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>12 Tense of English — Thy Thy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fef0f5;min-width:375px;padding-bottom:72px;color:#333;font-size:15px}
+/* Header */
+.app-header{background:#b04070;color:#fff;padding:12px 16px 10px;position:sticky;top:0;z-index:100}
+.app-header h1{font-size:17px;font-weight:700;letter-spacing:.3px}
+.app-header .subline{font-size:12px;opacity:.85;margin-top:2px}
+.lang-toggle{display:flex;gap:4px}
+.lang-btn{padding:5px 12px;border-radius:20px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:12px;cursor:pointer;font-weight:600;min-height:32px}
+.lang-btn.active{background:#fff;color:#b04070;border-color:#fff}
+.header-row{display:flex;justify-content:space-between;align-items:center}
+/* Bottom nav */
+#bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #f4c0d1;display:flex;z-index:200;box-shadow:0 -2px 8px rgba(176,64,112,.08)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px 6px;cursor:pointer;border:none;background:transparent;min-height:56px;color:#999;font-size:10px;gap:2px;transition:color .15s}
+.nav-btn span.nav-icon{font-size:20px;line-height:1}
+.nav-btn.active{color:#b04070}
+.nav-btn.active span.nav-label{font-weight:700}
+/* Cards */
+.card{background:#fff;border:0.5px solid #f4c0d1;border-radius:8px;padding:14px;margin:10px 12px}
+.card-sm{background:#fff;border:0.5px solid #f4c0d1;border-radius:8px;padding:10px 12px;margin:6px 12px}
+/* Tabs */
+.tab-content{display:none}
+.tab-content.active{display:block}
+/* Stats grid */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.stat-card{background:#fff;border:0.5px solid #f4c0d1;border-radius:8px;padding:12px;text-align:center}
+.stat-val{font-size:26px;font-weight:700;color:#b04070}
+.stat-lbl{font-size:11px;color:#888;margin-top:2px}
+/* Progress bar */
+.prog-track{background:#fbeaf0;border-radius:10px;height:8px;overflow:hidden}
+.prog-fill{background:#b04070;height:100%;border-radius:10px;transition:width .4s}
+/* Buttons */
+.btn-primary{background:#b04070;color:#fff;border:none;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:700;width:100%;cursor:pointer;min-height:50px;letter-spacing:.3px}
+.btn-secondary{background:#fbeaf0;color:#b04070;border:1.5px solid #f9bcd0;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.btn-outline{background:transparent;color:#b04070;border:1.5px solid #b04070;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+/* Chips */
+.chip{display:inline-block;background:#faeeda;color:#633806;border-radius:20px;padding:3px 10px;font-size:12px;margin:2px}
+/* Badges */
+.badge-verb{background:#eaf3de;color:#27500a;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600}
+.badge-aux{background:#fbeaf0;color:#72243e;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600}
+.badge-subj{background:#faeeda;color:#633806;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600}
+/* Toast */
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:999;display:none;max-width:320px;text-align:center}
+/* Group colors */
+.group-present{border-left:3px solid #97c459;background:#f3f9eb}
+.group-past{border-left:3px solid #f0997b;background:#fdf3ef}
+.group-future{border-left:3px solid #85b7eb;background:#ecf4fd}
+/* Formula box */
+.formula-box{font-family:monospace;background:#fef0f5;border-radius:6px;padding:10px;font-size:13px;line-height:1.7;border:1px solid #f4c0d1}
+/* Collapsible */
+.collapsible-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:12px 14px;user-select:none}
+.collapsible-body{display:none;padding:0 14px 14px}
+.collapsible-body.open{display:block}
+.arrow{font-size:12px;transition:transform .2s;color:#b04070}
+.arrow.open{transform:rotate(180deg)}
+/* Verb table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#fbeaf0;color:#b04070;padding:8px 6px;text-align:left;font-weight:700;font-size:12px}
+td{padding:7px 6px;border-bottom:0.5px solid #f4c0d1}
+tr:hover td{background:#fef8fb}
+/* Quiz */
+.q-progress{display:flex;gap:3px;padding:10px 12px 0;flex-wrap:wrap}
+.q-dot{width:12px;height:12px;border-radius:50%;background:#f4c0d1}
+.q-dot.correct{background:#6dc46d}
+.q-dot.wrong{background:#e06060}
+.q-dot.current{background:#b04070;animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.q-card{background:#fff;border-radius:12px;padding:18px 16px;margin:10px 12px;border:0.5px solid #f4c0d1}
+.q-num{font-size:12px;color:#b04070;font-weight:700;margin-bottom:6px}
+.q-sentence{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:14px}
+.q-blank{color:#b04070;text-decoration:underline dotted}
+.q-input{width:100%;padding:12px 14px;border:2px solid #f4c0d1;border-radius:8px;font-size:16px;background:#fef0f5;outline:none;transition:border .15s}
+.q-input:focus{border-color:#b04070}
+.q-input.correct{border-color:#6dc46d;background:#f0faf0}
+.q-input.wrong{border-color:#e06060;background:#fdf0f0}
+.q-feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:13px}
+.q-feedback.correct{background:#eaf3de;color:#27500a}
+.q-feedback.wrong{background:#faece7;color:#4a1b0c}
+.q-next-btn{margin-top:12px;width:100%;padding:13px;background:#b04070;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
+/* Results */
+.score-big{font-size:56px;font-weight:800;color:#b04070;text-align:center}
+.score-label{text-align:center;font-size:14px;color:#888;margin-bottom:4px}
+/* Sub tabs */
+.sub-tabs{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none}
+.sub-tabs::-webkit-scrollbar{display:none}
+.sub-tab{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #f4c0d1;background:#fff;color:#888;white-space:nowrap;min-height:36px}
+.sub-tab.active{background:#b04070;color:#fff;border-color:#b04070}
+/* 100-day grid */
+.day-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:0 12px}
+.day-cell{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;cursor:pointer;transition:transform .1s;border:1.5px solid transparent}
+.day-cell:active{transform:scale(.92)}
+.day-done{background:#f9bcd0;color:#b04070}
+.day-quiz-done{background:#faeeda;color:#633806}
+.day-quiz-pending{border:2px solid #85b7eb;color:#0c447c;background:#ecf4fd}
+.day-today{border:2px solid #b04070;background:#fef0f5;color:#b04070}
+.day-missed{background:#fdecea;color:#c0392b}
+.day-future{background:#f5f5f5;color:#ccc}
+/* Calendar grid */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 12px}
+.cal-cell{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;background:#f5f5f5;cursor:pointer;border:1.5px solid transparent}
+.cal-cell.studied{background:#fbeaf0;border-color:#f9bcd0}
+.cal-cell.today-cal{border:2px solid #b04070}
+.cal-day-num{font-size:13px;font-weight:700}
+/* Star button */
+.star-btn{background:none;border:none;font-size:18px;cursor:pointer;padding:4px;min-width:32px}
+.star-btn.starred{color:#f5a623}
+.star-btn:not(.starred){color:#ccc}
+/* Misc */
+.section-title{font-size:13px;font-weight:700;color:#b04070;text-transform:uppercase;letter-spacing:.5px;padding:14px 12px 6px}
+.tense-row{display:flex;align-items:center;gap:8px;padding:7px 12px}
+.tense-row-name{font-size:13px;font-weight:600;width:130px;flex-shrink:0}
+.tense-row-bar{flex:1}
+.tense-row-pct{font-size:12px;color:#b04070;font-weight:700;width:36px;text-align:right}
+.mistake-box{background:#faece7;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12px;color:#4a1b0c;border-left:3px solid #f0997b}
+.tip-box{background:#faeeda;border-radius:8px;padding:12px;margin:8px 12px;font-size:13px;color:#633806;border-left:3px solid #f5a623}
+.green-card{background:#eaf3de;border:1px solid #b7d98a;border-radius:10px;padding:14px;margin:8px 12px;color:#27500a}
+.search-input{width:100%;padding:10px 14px;border:1.5px solid #f4c0d1;border-radius:8px;font-size:14px;outline:none;background:#fef0f5;margin-bottom:8px}
+.search-input:focus{border-color:#b04070}
+/* Review item */
+.review-item{padding:10px 0;border-bottom:0.5px solid #f4c0d1}
+.review-item:last-child{border-bottom:none}
+.badge-correct{background:#eaf3de;color:#27500a;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700}
+.badge-wrong{background:#faece7;color:#4a1b0c;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="app-header" class="app-header">
+  <div class="header-row">
+    <div>
+      <h1>12 Tense of English</h1>
+      <div class="subline" id="vn-date"></div>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-vi" onclick="setLang('vi')">VI</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- TAB 1: DASHBOARD -->
+<div id="tab-dashboard" class="tab-content active">
+  <div class="card" style="margin-top:10px">
+    <div style="font-size:20px;font-weight:800;color:#b04070">Chào Thy Thy! 🌸</div>
+    <div id="streak-msg" style="font-size:14px;color:#666;margin-top:4px"></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val" id="s-quizzes">0</div><div class="stat-lbl">Bài đã làm</div></div>
+    <div class="stat-card"><div class="stat-val" id="s-acc">0%</div><div class="stat-lbl">Độ chính xác</div></div>
+    <div class="stat-card"><div class="stat-val" id="s-streak">0</div><div class="stat-lbl">Ngày liên tiếp</div></div>
+    <div class="stat-card"><div class="stat-val" id="s-mins">0</div><div class="stat-lbl">Phút học</div></div>
+  </div>
+  <div style="padding:10px 12px">
+    <button class="btn-primary" onclick="switchTab('quiz');startQuiz()">Học ngay nào! 🚀</button>
+  </div>
+  <div id="challenge-mini" class="card-sm" style="cursor:pointer" onclick="switchTab('days')"></div>
+  <div class="section-title">Tiến độ 12 thì</div>
+  <div id="tense-progress-list"></div>
+  <div id="daily-tip" class="tip-box"></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- TAB 2: QUIZ -->
+<div id="tab-quiz" class="tab-content">
+  <div id="quiz-home">
+    <div class="card" style="margin-top:10px">
+      <div style="font-size:18px;font-weight:700;color:#b04070;margin-bottom:6px">Quiz thích nghi 🎯</div>
+      <div style="font-size:13px;color:#666">20 câu hỏi · Câu khó hơn với thì hay sai</div>
+      <div style="margin-top:12px;font-size:13px;color:#888" id="quiz-last-info"></div>
+    </div>
+    <div style="padding:0 12px">
+      <button class="btn-primary" onclick="startQuiz()" style="margin-bottom:10px">Bắt đầu Quiz 🚀</button>
+    </div>
+  </div>
+  <div id="quiz-active" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px 0">
+      <span id="q-counter" style="font-size:13px;color:#b04070;font-weight:700">Câu 1 / 20</span>
+      <span id="q-timer" style="font-size:13px;color:#888">0:00</span>
+    </div>
+    <div class="q-progress" id="q-dots"></div>
+    <div class="q-card">
+      <div class="q-num" id="q-tense-tag"></div>
+      <div class="q-sentence" id="q-sentence"></div>
+      <input class="q-input" id="q-input" type="text" placeholder="Nhập đáp án..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div class="q-feedback" id="q-feedback" style="display:none"></div>
+      <button class="q-next-btn" id="q-btn" onclick="submitAnswer()">Kiểm tra ✓</button>
+    </div>
+  </div>
+  <div id="quiz-results" style="display:none"></div>
+</div>
+
+<!-- TAB 3: THEORY -->
+<div id="tab-theory" class="tab-content">
+  <div class="sub-tabs" id="theory-subtabs">
+    <button class="sub-tab active" onclick="filterTheory('all',this)">All</button>
+    <button class="sub-tab" onclick="filterTheory('present',this)">Present</button>
+    <button class="sub-tab" onclick="filterTheory('past',this)">Past</button>
+    <button class="sub-tab" onclick="filterTheory('future',this)">Future</button>
+    <button class="sub-tab" onclick="filterTheory('verbs',this)">Verbs</button>
+  </div>
+  <div id="theory-list" style="margin-bottom:8px"></div>
+</div>
+
+<!-- TAB 4: V1V2V3 -->
+<div id="tab-verbs" class="tab-content">
+  <div class="sub-tabs">
+    <button class="sub-tab active" id="vt-reg" onclick="showVerbTab('regular',this)">Regular ✅</button>
+    <button class="sub-tab" id="vt-irr" onclick="showVerbTab('irregular',this)">Irregular ⚡</button>
+  </div>
+  <div id="verb-regular"></div>
+  <div id="verb-irregular" style="display:none"></div>
+</div>
+
+<!-- TAB 5: 100 DAYS -->
+<div id="tab-days" class="tab-content">
+  <div id="days-not-started"></div>
+  <div id="days-started" style="display:none"></div>
+</div>
+
+<!-- TAB 6: CALENDAR -->
+<div id="tab-calendar" class="tab-content">
+  <div class="section-title">Lịch học 14 ngày gần nhất</div>
+  <div id="streak-cal" style="padding:0 12px 8px;font-size:15px;font-weight:700;color:#b04070"></div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div id="cal-detail" style="display:none" class="card" style="margin-top:10px"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav id="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('dashboard')" id="nav-dashboard">
+    <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('quiz')" id="nav-quiz">
+    <span class="nav-icon">📝</span><span class="nav-label">Quiz</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('theory')" id="nav-theory">
+    <span class="nav-icon">📖</span><span class="nav-label">Theory</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('verbs')" id="nav-verbs">
+    <span class="nav-icon">📋</span><span class="nav-label">V1V2V3</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('days')" id="nav-days">
+    <span class="nav-icon">🏆</span><span class="nav-label">100 Days</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('calendar')" id="nav-calendar">
+    <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+  </button>
+</nav>
+
+<script>
+// ═══ DATA ═══
+const TENSES = [
+  'Simple Present','Present Continuous','Present Perfect','Present Perf. Cont.',
+  'Simple Past','Past Continuous','Past Perfect','Past Perf. Cont.',
+  'Simple Future','Future Continuous','Future Perfect','Future Perf. Cont.'
+];
+const BASE_WEIGHTS = [4,3,3,1,4,3,2,1,4,2,1,1];
+
+const QUESTIONS = [
+  // Simple Present (0)
+  {ti:0,q:'She ___ (study) English every day.',a:'studies',
+   errs:[['study','Chủ ngữ \'She\' → thêm -es: study→studies'],['studied','Thói quen hàng ngày → Hiện tại đơn, không phải Quá khứ']]},
+  {ti:0,q:'I ___ (not/eat) meat.',a:'do not eat',alt:'don\'t eat',errs:[]},
+  {ti:0,q:'He ___ (go) to school by bike.',a:'goes',errs:[['go','Chủ ngữ \'He\' → go+es = goes']]},
+  {ti:0,q:'They ___ (play) basketball every weekend.',a:'play',errs:[]},
+  {ti:0,q:'My mom ___ (cook) dinner every night.',a:'cooks',errs:[]},
+  {ti:0,q:'It ___ (not/rain) much here.',a:'does not rain',alt:'doesn\'t rain',errs:[]},
+  {ti:0,q:'She ___ (love) reading books.',a:'loves',errs:[]},
+  {ti:0,q:'We ___ (have) English class on Monday.',a:'have',errs:[]},
+  // Present Continuous (1)
+  {ti:1,q:'She ___ (study) right now.',a:'is studying',errs:[['study','Hiện tại tiếp diễn: is/am/are + V-ing']]},
+  {ti:1,q:'They ___ (play) basketball at the moment.',a:'are playing',errs:[]},
+  {ti:1,q:'I ___ (not/watch) TV now.',a:'am not watching',errs:[]},
+  {ti:1,q:'He ___ (read) a book currently.',a:'is reading',errs:[]},
+  {ti:1,q:'We ___ (eat) dinner right now.',a:'are eating',errs:[]},
+  // Present Perfect (2)
+  {ti:2,q:'She ___ (study) English for 2 years.',a:'has studied',errs:[['studied','Hiện tại hoàn thành: has/have + V3'],['have studied','Chủ ngữ She → dùng has, không phải have']]},
+  {ti:2,q:'I ___ (never/see) snow.',a:'have never seen',
+   errs:[['seen','Hiện tại hoàn thành cần have/has + V3, thiếu have'],['saw','Dùng V3 không phải V2: see→saw→seen']]},
+  {ti:2,q:'They ___ (already/finish) the homework.',a:'have already finished',errs:[]},
+  {ti:2,q:'He ___ (live) here since 2020.',a:'has lived',errs:[]},
+  {ti:2,q:'She ___ (just/eat).',a:'has just eaten',
+   errs:[['ate','⚡ Irregular: eat→ate→eaten. Dùng V3 với have/has!']]},
+  // Present Perfect Continuous (3)
+  {ti:3,q:'She ___ (study) for 3 hours.',a:'has been studying',errs:[]},
+  {ti:3,q:'I ___ (wait) since 8am.',a:'have been waiting',errs:[]},
+  // Simple Past (4) — IRREGULAR PRIORITY
+  {ti:4,q:'She ___ (go) to school last Monday.',a:'went',
+   errs:[['goed','⚡ Irregular: go→went→gone. Không dùng \'goed\'!'],
+         ['go','Quá khứ đơn cần V2. V2 của go = went'],
+         ['goes','Đây là Quá khứ đơn, không phải Hiện tại']]},
+  {ti:4,q:'He ___ (eat) pizza for lunch.',a:'ate',
+   errs:[['eated','⚡ Irregular: eat→ate→eaten. Không dùng \'eated\'!']]},
+  {ti:4,q:'I ___ (see) that movie last week.',a:'saw',
+   errs:[['seed','⚡ Irregular: see→saw→seen'],['seen','V2 của see là \'saw\', không phải \'seen\'']]},
+  {ti:4,q:'She ___ (win) the game yesterday.',a:'won',
+   errs:[['winned','⚡ Irregular: win→won→won. Không dùng \'winned\'!']]},
+  {ti:4,q:'He ___ (drink) coffee this morning.',a:'drank',
+   errs:[['drinked','⚡ Irregular: drink→drank→drunk']]},
+  {ti:4,q:'They ___ (run) in the race yesterday.',a:'ran',
+   errs:[['runned','⚡ Irregular: run→ran→run. Không dùng \'runned\'!']]},
+  {ti:4,q:'I ___ (feel) sick yesterday.',a:'felt',
+   errs:[['feeled','⚡ Irregular: feel→felt→felt']]},
+  {ti:4,q:'She ___ (study) all night.',a:'studied',errs:[]},
+  {ti:4,q:'They ___ (not/come) to school yesterday.',a:'did not come',alt:"didn't come",
+   errs:[['not come','Phủ định Quá khứ đơn: did not + V1 (nguyên mẫu)'],
+         ["didn't came","Sau did not luôn dùng V1, không phải V2"]]},
+  // Past Continuous (5)
+  {ti:5,q:'She ___ (study) when I called.',a:'was studying',
+   errs:[['is studying','Quá khứ tiếp diễn dùng was/were, không phải is/are']]},
+  {ti:5,q:'They ___ (play) games all morning.',a:'were playing',errs:[]},
+  {ti:5,q:'I ___ (not/sleep) when you texted.',a:'was not sleeping',alt:"wasn't sleeping",errs:[]},
+  {ti:5,q:'He ___ (run) when it started to rain.',a:'was running',errs:[]},
+  // Past Perfect (6)
+  {ti:6,q:'She ___ (eat) before I arrived.',a:'had eaten',
+   errs:[['had ate','V3 của eat = eaten, không phải ate (ate là V2)'],
+         ['ate','Quá khứ hoàn thành cần had + V3']]},
+  {ti:6,q:'He ___ (go) home before the rain started.',a:'had gone',
+   errs:[['had went','V3 của go = gone, không phải went (went là V2)']]},
+  {ti:6,q:'They ___ (already/leave) when we got there.',a:'had already left',
+   errs:[['had leaved','⚡ Irregular: leave→left→left']]},
+  // Past Perfect Continuous (7)
+  {ti:7,q:'She ___ (run) for an hour when it rained.',a:'had been running',errs:[]},
+  {ti:7,q:'He ___ (study) all night before the test.',a:'had been studying',errs:[]},
+  // Simple Future (8)
+  {ti:8,q:'She ___ (study) tomorrow.',a:'will study',
+   errs:[['will studies','Sau will luôn dùng V1 nguyên mẫu, không thêm -s'],
+         ['studies','Đây là Tương lai, cần will + V1']]},
+  {ti:8,q:'I ___ (not/go) to school next Monday.',a:'will not go',alt:"won't go",errs:[]},
+  {ti:8,q:'They ___ (play) basketball next weekend.',a:'will play',errs:[]},
+  {ti:8,q:'He ___ (call) you later.',a:'will call',errs:[]},
+  {ti:8,q:"I think it ___ (rain) tomorrow.",a:'will rain',errs:[]},
+  {ti:8,q:'She ___ (not/forget) you.',a:'will not forget',alt:"won't forget",errs:[]},
+  // Future Continuous (9)
+  {ti:9,q:'I ___ (study) at 8pm tonight.',a:'will be studying',errs:[]},
+  {ti:9,q:'She ___ (sleep) at midnight.',a:'will be sleeping',errs:[]},
+  {ti:9,q:'They ___ (travel) this time next week.',a:'will be traveling',alt:'will be travelling',errs:[]},
+  // Future Perfect (10)
+  {ti:10,q:'I ___ (finish) by 9pm.',a:'will have finished',errs:[]},
+  {ti:10,q:'She ___ (graduate) by next summer.',a:'will have graduated',errs:[]},
+  // Future Perfect Continuous (11)
+  {ti:11,q:'By June, I ___ (study) for 6 months.',a:'will have been studying',errs:[]},
+];
+
+const THEORY = [
+  {group:'present',name:'Simple Present',vn:'Hiện tại đơn',
+   formula:'(+) S + V(s/es)\n(-) S + do/does not + V\n(?) Do/Does + S + V?',
+   agree:'I/You/We/They + V1 | He/She/It + V1+s/es',
+   verbForm:'V1 (thêm -s/-es cho He/She/It)',
+   enWhen:['Thói quen và thói quen hàng ngày','Sở thích và năng lực cá nhân','Sự thật và chân lý phổ quát','Lịch trình cố định'],
+   viWhen:['Diễn tả thói quen ở hiện tại','Sở thích, năng lực','Sự thật, chân lý phổ quát','Hành động theo lịch trình cố định'],
+   signals:['every day','always','usually','often','sometimes','never','on Mondays'],
+   mistake:'Quên thêm -s/-es với He/She/It là lỗi phổ biến nhất!'},
+  {group:'present',name:'Present Continuous',vn:'Hiện tại tiếp diễn',
+   formula:'(+) S + am/is/are + V-ing\n(-) S + am/is/are + not + V-ing\n(?) Am/Is/Are + S + V-ing?',
+   agree:'I+am | He/She/It+is | You/We/They+are',
+   verbForm:'am/is/are + V1-ing',
+   enWhen:['Action happening right now','Annoying repeated actions','Arranged future plans'],
+   viWhen:['Hành động đang xảy ra tại thời điểm nói','Kế hoạch tương lai đã sắp xếp','KHÔNG dùng với: see, hear, like, love, want, need, know, smell, taste'],
+   signals:['now','right now','at the moment','at this time','Look!','Watch out!'],
+   mistake:'Không dùng với động từ tri giác: know, love, want, need, like, hate!'},
+  {group:'present',name:'Present Perfect',vn:'Hiện tại hoàn thành',
+   formula:'(+) S + have/has + V3\n(-) S + haven\'t/hasn\'t + V3\n(?) Have/Has + S + V3?',
+   agree:'I/You/We/They+have | He/She/It+has',
+   verbForm:'have/has + V3 (LUÔN dùng V3!)',
+   enWhen:['Personal experience (first time)','Event just happened','Event started in past, may continue'],
+   viWhen:['Nhấn mạnh trải nghiệm lần đầu','Sự việc vừa mới xảy ra','Sự việc đã xảy ra trong quá khứ nhưng còn kéo dài đến hiện tại'],
+   signals:['just','recently','lately','ever','never','already','yet','since','for','so far','up to now'],
+   mistake:"Không dùng since/for với Simple Past! 'Studied for 2 years' = đã nghỉ. 'Has studied for 2 years' = vẫn đang học!"},
+  {group:'present',name:'Present Perfect Continuous',vn:'Hiện tại hoàn thành tiếp diễn',
+   formula:'(+) S + have/has + been + V-ing\n(-) S + haven\'t/hasn\'t + been + V-ing',
+   agree:'I/You/We/They+have | He/She/It+has',
+   verbForm:'have/has + been + V1-ing',
+   enWhen:['Action started in past, continues now, will likely continue','Emphasizes duration of an ongoing action'],
+   viWhen:['Sự việc xảy ra trong quá khứ, kéo dài đến hiện tại và sẽ tiếp tục','Nhấn mạnh tính liên tục của hành động'],
+   signals:['for','since','how long','all day','recently','lately'],
+   mistake:'Ít dùng hơn Present Perfect. Dùng khi muốn nhấn mạnh thời gian liên tục.'},
+  {group:'past',name:'Simple Past',vn:'Quá khứ đơn',
+   formula:'(+) S + V2\n(-) S + did not + V1\n(?) Did + S + V1?',
+   agree:'(same for all subjects)',
+   verbForm:'V2 (Regular: +ed | Irregular: PHẢI HỌC THUỘC!)',
+   enWhen:['Action happened and completely ended in the past','Series of past actions','Used in Type 2 conditional sentences'],
+   viWhen:['Hành động đã xảy ra và chấm dứt hoàn toàn trong quá khứ','Chuỗi hành động liên tiếp','Câu điều kiện loại 2'],
+   signals:['yesterday','the day before yesterday','X ago','last week/year','in 2020','just now'],
+   mistake:'Dùng V1 thay vì V2 là lỗi hay gặp nhất. Simple Past LUÔN dùng V2!'},
+  {group:'past',name:'Past Continuous',vn:'Quá khứ tiếp diễn',
+   formula:'(+) S + was/were + V-ing\n(-) S + was/were + not + V-ing\n(?) Was/Were + S + V-ing?',
+   agree:'I/He/She/It+was | You/We/They+were',
+   verbForm:'was/were + V1-ing',
+   enWhen:['Action in progress at a specific past time','Two simultaneous past actions (while)','Ongoing action interrupted by another (when)'],
+   viWhen:['Hành động đang xảy ra tại thời điểm xác định trong quá khứ','Hai hành động đồng thời (dùng while)','Hành động đang xảy ra thì bị xen vào'],
+   signals:['while','when','at [time] yesterday','at this time yesterday'],
+   mistake:'Nhớ: was cho I/He/She/It | were cho You/We/They!'},
+  {group:'past',name:'Past Perfect',vn:'Quá khứ hoàn thành',
+   formula:'(+) S + had + V3\n(-) S + had not + V3\n(?) Had + S + V3?',
+   agree:'(had — same for all subjects)',
+   verbForm:'had + V3 (LUÔN V3! had không bao giờ thay đổi!)',
+   enWhen:['Action happened BEFORE another past action','Before a specific past point in time','Used in Type 3 conditional sentences'],
+   viWhen:['Hành động xảy ra trước một hành động khác trong quá khứ','Trước một thời điểm xác định trong quá khứ','Câu điều kiện loại III'],
+   signals:['before','after','when','as soon as','by (trước)','already','never','ever','until'],
+   mistake:"Hay nhầm had+V3 với V2. Nhớ: had+V3 = việc xảy ra TRƯỚC việc khác!"},
+  {group:'past',name:'Past Perfect Continuous',vn:'Quá khứ hoàn thành tiếp diễn',
+   formula:'(+) S + had + been + V-ing\n(-) S + hadn\'t + been + V-ing',
+   agree:'(had — same for all subjects)',
+   verbForm:'had been + V1-ing',
+   enWhen:['Action ongoing and completed before another past action','Emphasizes continuity before a past event'],
+   viWhen:['Hành động đang diễn ra và hoàn tất trước một hành động khác trong quá khứ','Nhấn mạnh tính liên tục'],
+   signals:['for','since','before','by the time','how long','all day/week'],
+   mistake:'Ít phổ biến nhưng quan trọng để hiểu sự liên tục của hành động trong quá khứ.'},
+  {group:'future',name:'Simple Future',vn:'Tương lai đơn',
+   formula:'(+) S + will + V1\n(-) S + won\'t + V1\n(?) Will + S + V1?',
+   agree:'(will — same for ALL subjects)',
+   verbForm:'will + V1 (tất cả chủ ngữ đều dùng will!)',
+   enWhen:['Unplanned future action decided at moment of speaking','Predictions about the future','Promises and offers','Used in Type 1 conditional sentences'],
+   viWhen:['Hành động sắp xảy ra, không có dự định trước','Dự đoán','Lời hứa, đề nghị','Câu điều kiện loại 1'],
+   signals:['tomorrow','the day after tomorrow','next week/year','soon','in the future','I think','probably'],
+   mistake:"Sau 'will' LUÔN dùng V1 nguyên mẫu. SAI: 'will goes'. ĐÚNG: 'will go'."},
+  {group:'future',name:'Future Continuous',vn:'Tương lai tiếp diễn',
+   formula:'(+) S + will be + V-ing\n(-) S + will not be + V-ing\n(?) Will + S + be + V-ing?',
+   agree:'(will be — same for all subjects)',
+   verbForm:'will be + V1-ing',
+   enWhen:['Action will be in progress at a specific future time','Simultaneous future actions'],
+   viWhen:['Hành động đang xảy ra tại thời điểm xác định trong tương lai','Nhiều hành động đồng thời trong tương lai'],
+   signals:['at this time tomorrow','at 8pm tonight','this time next week/year'],
+   mistake:''},
+  {group:'future',name:'Future Perfect',vn:'Tương lai hoàn thành',
+   formula:'(+) S + will have + V3\n(-) S + will not have + V3\n(?) Will + S + have + V3?',
+   agree:'(will have — same for all)',
+   verbForm:'will have + V3 (LUÔN V3!)',
+   enWhen:['Action will be completed before a future point','Completed before another future action'],
+   viWhen:['Hành động xảy ra trước một hành động khác trong tương lai','Trước một thời điểm xác định trong tương lai'],
+   signals:['by tomorrow','by next year','by the time','by 9pm','before'],
+   mistake:"Giống Past Perfect nhưng thêm 'will'. Nhớ: will have + V3!"},
+  {group:'future',name:'Future Perfect Continuous',vn:'Tương lai hoàn thành tiếp diễn',
+   formula:'(+) S + will have been + V-ing\n(-) S + won\'t have been + V-ing',
+   agree:'(will have been — same for all)',
+   verbForm:'will have been + V1-ing',
+   enWhen:['Action will have been ongoing until a specific future point','Emphasizes duration up to a future moment'],
+   viWhen:['Hành động đã và đang xảy ra, hoàn tất trước một hành động khác trong tương lai','Lưu ý: Thì này và Future Perfect có dấu hiệu gần giống nhau — phân tích tình huống kỹ'],
+   signals:['by the time + present tense clause','by + date/hour','for'],
+   mistake:''},
+];
+
+const IRREGULAR_VERBS = [
+  ['be','was/were','been','là'],['go','went','gone','đi'],['eat','ate','eaten','ăn'],
+  ['run','ran','run','chạy'],['see','saw','seen','nhìn'],['have','had','had','có'],
+  ['do','did','done','làm'],['make','made','made','làm/tạo'],['come','came','come','đến'],
+  ['give','gave','given','cho'],['take','took','taken','lấy'],['know','knew','known','biết'],
+  ['think','thought','thought','nghĩ'],['say','said','said','nói'],['get','got','got','lấy được'],
+  ['write','wrote','written','viết'],['read','read','read','đọc'],['swim','swam','swum','bơi'],
+  ['sing','sang','sung','hát'],['drink','drank','drunk','uống'],['buy','bought','bought','mua'],
+  ['sleep','slept','slept','ngủ'],['meet','met','met','gặp'],['tell','told','told','kể'],
+  ['begin','began','begun','bắt đầu'],['break','broke','broken','làm vỡ'],
+  ['bring','brought','brought','mang'],['catch','caught','caught','bắt'],
+  ['drive','drove','driven','lái xe'],['fall','fell','fallen','ngã'],
+  ['feel','felt','felt','cảm thấy'],['find','found','found','tìm thấy'],
+  ['fly','flew','flown','bay'],['forget','forgot','forgotten','quên'],
+  ['grow','grew','grown','lớn lên'],['hear','heard','heard','nghe'],
+  ['keep','kept','kept','giữ'],['leave','left','left','rời đi'],
+  ['lose','lost','lost','thua/mất'],['pay','paid','paid','trả tiền'],
+  ['put','put','put','đặt'],['ride','rode','ridden','đi xe'],
+  ['send','sent','sent','gửi'],['sit','sat','sat','ngồi'],
+  ['speak','spoke','spoken','nói'],['spend','spent','spent','tiêu/dành TG'],
+  ['stand','stood','stood','đứng'],['teach','taught','taught','dạy'],
+  ['win','won','won','thắng'],['wear','wore','worn','mặc'],
+  ['understand','understood','understood','hiểu'],['wake','woke','woken','thức dậy'],
+  ['throw','threw','thrown','ném'],['steal','stole','stolen','ăn cắp'],
+  ['show','showed','shown','cho xem'],['rise','rose','risen','mọc lên'],
+  ['choose','chose','chosen','chọn'],['hold','held','held','cầm'],
+  ['cut','cut','cut','cắt'],['hit','hit','hit','đánh'],['let','let','let','cho phép']
+];
+
+const REGULAR_VERBS = [
+  ['walk','walked','walked','đi bộ'],['talk','talked','talked','nói chuyện'],
+  ['play','played','played','chơi'],['study','studied','studied','học'],
+  ['cook','cooked','cooked','nấu ăn'],['clean','cleaned','cleaned','dọn dẹp'],
+  ['watch','watched','watched','xem'],['listen','listened','listened','nghe'],
+  ['open','opened','opened','mở'],['close','closed','closed','đóng'],
+  ['finish','finished','finished','hoàn thành'],['start','started','started','bắt đầu'],
+  ['stop','stopped','stopped','dừng'],['call','called','called','gọi'],
+  ['visit','visited','visited','thăm'],['work','worked','worked','làm việc'],
+  ['help','helped','helped','giúp đỡ'],['live','lived','lived','sống'],
+  ['love','loved','loved','yêu'],['want','wanted','wanted','muốn']
+];
+
+const TIPS = [
+  'Tập trung Hiện tại đơn + Quá khứ đơn — đây là 2 thì quan trọng nhất!',
+  'Nhớ thêm -s/-es khi chủ ngữ là He/She/It ở Hiện tại đơn nhé!',
+  'Quá khứ bất quy tắc: go→went, eat→ate, see→saw. Học thuộc từng ngày!',
+  'Tương lai đơn: will + V1. Không cần thêm gì, đơn giản lắm!',
+  'Present Perfect: have/has + V3. Luôn dùng V3 nhé!',
+  'Thy Thy đang học rất chăm! Tiếp tục, 12 thì sẽ không còn khó nữa!'
+];
+
+// ═══ STORAGE ═══
+const STORAGE_KEY = 'thythi_english_v1';
+let S = {};
+
+function defaultStorage(){
+  return {
+    lastVisit: null, streak:0, totalMin:0, lang:'en',
+    tenseAcc: Array(12).fill(null).map(()=>({r:0,w:0})),
+    quizHistory: [],
+    verbsStarred: [],
+    grammarBadges: [],
+    challenge:{startDate:null,currentDay:1,todayDone:false,longestStreak:0,days:{}}
+  };
+}
+
+function loadStorage(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      S = JSON.parse(raw);
+      if(!S.tenseAcc) S.tenseAcc = Array(12).fill(null).map(()=>({r:0,w:0}));
+      if(!S.challenge) S.challenge = defaultStorage().challenge;
+      if(!S.verbsStarred) S.verbsStarred = [];
+    } else {
+      S = defaultStorage();
+    }
+  } catch(e){ S = defaultStorage(); }
+}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+}
+
+// ═══ DATE UTILS ═══
+function todayStr(){
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+
+function vnDate(dateStr){
+  const d = dateStr ? new Date(dateStr+'T00:00:00') : new Date();
+  const days = ['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+  return `${days[d.getDay()]}, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`;
+}
+
+function daysDiff(a, b){
+  if(!a||!b) return null;
+  const da = new Date(a+'T00:00:00'), db = new Date(b+'T00:00:00');
+  return Math.round((db-da)/(1000*60*60*24));
+}
+
+// ═══ STREAK ═══
+function updateStreak(){
+  const today = todayStr();
+  if(!S.lastVisit){
+    S.streak = 1;
+  } else {
+    const diff = daysDiff(S.lastVisit, today);
+    if(diff === 0){/* same day, no change */}
+    else if(diff === 1){ S.streak = (S.streak||0)+1; }
+    else { S.streak = 1; }
+  }
+  S.lastVisit = today;
+  save();
+}
+
+// ═══ LANG ═══
+function setLang(l){
+  S.lang = l;
+  save();
+  document.getElementById('btn-en').className = 'lang-btn'+(l==='en'?' active':'');
+  document.getElementById('btn-vi').className = 'lang-btn'+(l==='vi'?' active':'');
+  renderTheory();
+}
+
+// ═══ TABS ═══
+const TABS = ['dashboard','quiz','theory','verbs','days','calendar'];
+function switchTab(tab){
+  TABS.forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active', t===tab);
+    const nb = document.getElementById('nav-'+t);
+    if(nb) nb.classList.toggle('active', t===tab);
+  });
+  if(tab==='theory') renderTheory();
+  if(tab==='verbs') renderVerbs();
+  if(tab==='days') renderDays();
+  if(tab==='calendar') renderCalendar();
+  if(tab==='dashboard') renderDashboard();
+}
+
+// ═══ DASHBOARD ═══
+function renderDashboard(){
+  document.getElementById('vn-date').textContent = vnDate();
+
+  const msgs = [
+    'Bắt đầu học thôi nào! 📚',
+    'Ngày đầu tiên! Giỏi lắm! 🌟',
+    '',
+    'ngày liên tiếp! Tuyệt vời! 🔥',
+    'ngày liên tiếp! Tuyệt vời! 🔥',
+    'ngày liên tiếp! Đỉnh của chóp! 🏆'
+  ];
+  const str = S.streak||0;
+  let streakMsg = str===0?msgs[0]:str===1?msgs[1]:str<=4?`${str} ${msgs[3]}`:`${str} ${msgs[5]}`;
+  document.getElementById('streak-msg').textContent = streakMsg;
+
+  // Stats
+  let totalR=0,totalW=0;
+  S.tenseAcc.forEach(t=>{totalR+=t.r;totalW+=t.w;});
+  const totalQ = totalR+totalW;
+  const acc = totalQ>0?Math.round(totalR/totalQ*100):0;
+  document.getElementById('s-quizzes').textContent = S.quizHistory.length;
+  document.getElementById('s-acc').textContent = acc+'%';
+  document.getElementById('s-streak').textContent = str;
+  document.getElementById('s-mins').textContent = S.totalMin||0;
+
+  // Challenge mini
+  const ch = S.challenge;
+  const miniEl = document.getElementById('challenge-mini');
+  if(ch.startDate){
+    const today = todayStr();
+    const diff = daysDiff(ch.startDate, today);
+    const day = Math.min(Math.max((diff||0)+1, ch.currentDay), 100);
+    miniEl.innerHTML = `<span style="font-size:14px;font-weight:700;color:#b04070">Ngày ${day}/100 🔥</span> <span style="font-size:13px;color:#666">| Hôm nay: ${ch.todayDone?'✅ Done':'⏳ Chưa làm'}</span>`;
+  } else {
+    miniEl.innerHTML = `<span style="font-size:13px;color:#b04070;font-weight:600">Thử thách 100 ngày → Bắt đầu ngay! 🏆</span>`;
+  }
+
+  // Tense progress
+  const list = document.getElementById('tense-progress-list');
+  list.innerHTML = TENSES.map((name,i)=>{
+    const t = S.tenseAcc[i];
+    const total = t.r+t.w;
+    const pct = total>0?Math.round(t.r/total*100):0;
+    return `<div class="tense-row">
+      <div class="tense-row-name" style="font-size:12px">${name}</div>
+      <div class="tense-row-bar"><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>
+      <div class="tense-row-pct">${pct}%</div>
+    </div>`;
+  }).join('');
+
+  // Tip
+  const tipIdx = new Date().getDate() % 6;
+  document.getElementById('daily-tip').innerHTML = `<strong>💡 Tip hôm nay:</strong> ${TIPS[tipIdx]}`;
+
+  // Quiz last info
+  if(S.quizHistory.length>0){
+    const last = S.quizHistory[S.quizHistory.length-1];
+    document.getElementById('quiz-last-info').textContent = `Lần trước: ${last.score}/${last.total} — ${last.date}`;
+  }
+}
+
+// ═══ SMART ANSWER MATCHING ═══
+function normalize(s){
+  const contractions = {
+    "don't":"do not","doesn't":"does not","didn't":"did not","won't":"will not",
+    "can't":"cannot","isn't":"is not","aren't":"are not","wasn't":"was not",
+    "weren't":"were not","haven't":"have not","hasn't":"has not","hadn't":"had not",
+    "i'll":"i will","she'll":"she will","he'll":"he will","they'll":"they will",
+    "we'll":"we will","travelling":"traveling","i'm":"i am","you're":"you are",
+    "he's":"he is","she's":"she is","it's":"it is","we're":"we are","they're":"they are"
+  };
+  let n = s.toLowerCase().trim();
+  for(const [k,v] of Object.entries(contractions)) n = n.replace(new RegExp(k,'g'),v);
+  return n.replace(/\s+/g,' ').trim();
+}
+
+function checkAnswer(userAns, q){
+  const nu = normalize(userAns);
+  const na = normalize(q.a);
+  if(nu===na) return true;
+  if(q.alt && nu===normalize(q.alt)) return true;
+  return false;
+}
+
+function detectError(userAns, q){
+  const nu = normalize(userAns);
+  for(const [trigger, msg] of (q.errs||[])){
+    if(nu.includes(normalize(trigger))) return msg;
+  }
+  const disp = q.alt ? `'${q.a}' hoặc '${q.alt}'` : `'${q.a}'`;
+  return `Đáp án đúng là ${disp} — kiểm tra lại dạng động từ nhé!`;
+}
+
+// ═══ QUIZ ═══
+let quizState = null;
+let quizTimer = null;
+let quizStartTime = null;
+let quizTwentyToast = false;
+
+function buildWeights(){
+  const w = [...BASE_WEIGHTS];
+  S.tenseAcc.forEach((t,i)=>{
+    const total = t.r+t.w;
+    if(total>0){
+      const wrongRate = t.w/total;
+      if(wrongRate>0.5) w[i] = Math.min(w[i]*2, 8);
+      else if(wrongRate>0.3) w[i] = Math.min(w[i]+1, 7);
+    }
+  });
+  return w;
+}
+
+function selectQuestions(n, balanced=false){
+  const qs = [...QUESTIONS];
+  const selected = [];
+  if(balanced){
+    // at least 1-2 per tense (for quiz days)
+    const byTense = Array(12).fill(null).map(()=>[]);
+    qs.forEach(q=>byTense[q.ti].push(q));
+    byTense.forEach(arr=>{
+      if(arr.length>0) selected.push(arr[Math.floor(Math.random()*arr.length)]);
+    });
+    while(selected.length<n){
+      const q = qs[Math.floor(Math.random()*qs.length)];
+      selected.push(q);
+    }
+    return selected.sort(()=>Math.random()-.5).slice(0,n);
+  }
+  // Weighted adaptive
+  const weights = buildWeights();
+  const pool = [];
+  qs.forEach(q=>{ for(let i=0;i<weights[q.ti];i++) pool.push(q); });
+  const seen = new Set();
+  while(selected.length<n && selected.length<qs.length){
+    const q = pool[Math.floor(Math.random()*pool.length)];
+    const key = q.q;
+    if(!seen.has(key)){ seen.add(key); selected.push(q); }
+  }
+  return selected;
+}
+
+function startQuiz(balanced=false, onDone=null){
+  const questions = selectQuestions(20, balanced);
+  quizState = {
+    questions, current:0, answers:[],
+    balanced, onDone,
+    showingFeedback:false
+  };
+  quizStartTime = Date.now();
+  quizTwentyToast = false;
+  document.getElementById('quiz-home').style.display='none';
+  document.getElementById('quiz-active').style.display='block';
+  document.getElementById('quiz-results').style.display='none';
+  renderQuizQuestion();
+  clearInterval(quizTimer);
+  quizTimer = setInterval(()=>{
+    const elapsed = Math.floor((Date.now()-quizStartTime)/1000);
+    const m=Math.floor(elapsed/60), s=elapsed%60;
+    document.getElementById('q-timer').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    if(elapsed>=1200 && !quizTwentyToast){
+      quizTwentyToast=true;
+      showToast('Học đủ 20p rồi nghỉ đi, muốn học tiếp cũng dc 😄');
+    }
+  },1000);
+}
+
+function renderQuizQuestion(){
+  const qs = quizState.questions;
+  const i = quizState.current;
+  const q = qs[i];
+  document.getElementById('q-counter').textContent = `Câu ${i+1} / ${qs.length}`;
+  document.getElementById('q-tense-tag').textContent = TENSES[q.ti];
+  const displayed = q.q.replace('___','______');
+  document.getElementById('q-sentence').textContent = displayed;
+  const inp = document.getElementById('q-input');
+  inp.value=''; inp.className='q-input'; inp.disabled=false; inp.focus();
+  document.getElementById('q-feedback').style.display='none';
+  const btn = document.getElementById('q-btn');
+  btn.textContent='Kiểm tra ✓'; btn.onclick=submitAnswer;
+  quizState.showingFeedback=false;
+  renderDots();
+}
+
+function renderDots(){
+  const qs = quizState.questions;
+  const dots = document.getElementById('q-dots');
+  dots.innerHTML = qs.map((_,i)=>{
+    let cls='q-dot';
+    const a = quizState.answers[i];
+    if(i===quizState.current) cls+=' current';
+    else if(a!==undefined) cls+=(a?' correct':' wrong');
+    return `<div class="${cls}"></div>`;
+  }).join('');
+}
+
+function submitAnswer(){
+  if(quizState.showingFeedback){
+    nextQuestion(); return;
+  }
+  const inp = document.getElementById('q-input');
+  const userAns = inp.value.trim();
+  if(!userAns) return;
+  const q = quizState.questions[quizState.current];
+  const correct = checkAnswer(userAns, q);
+  quizState.answers[quizState.current] = correct;
+  // Update tense accuracy
+  if(correct) S.tenseAcc[q.ti].r++;
+  else S.tenseAcc[q.ti].w++;
+  save();
+  // Show feedback
+  inp.className = 'q-input '+(correct?'correct':'wrong');
+  inp.disabled = true;
+  const fb = document.getElementById('q-feedback');
+  fb.style.display='block';
+  if(correct){
+    fb.className='q-feedback correct';
+    fb.innerHTML='✓ Correct! 🎉';
+  } else {
+    const errMsg = detectError(userAns, q);
+    const disp = q.alt?`${q.a} / ${q.alt}`:q.a;
+    fb.className='q-feedback wrong';
+    fb.innerHTML=`✗ Sai! ${errMsg}<br><strong>Đáp án: ${disp}</strong>`;
+  }
+  const btn = document.getElementById('q-btn');
+  btn.textContent = quizState.current<quizState.questions.length-1?'Câu tiếp →':'Xem kết quả →';
+  btn.onclick = nextQuestion;
+  quizState.showingFeedback=true;
+  renderDots();
+}
+
+function nextQuestion(){
+  quizState.current++;
+  if(quizState.current>=quizState.questions.length){
+    finishQuiz(); return;
+  }
+  renderQuizQuestion();
+}
+
+function finishQuiz(){
+  clearInterval(quizTimer);
+  const elapsed = Math.floor((Date.now()-quizStartTime)/1000);
+  const score = quizState.answers.filter(Boolean).length;
+  const total = quizState.questions.length;
+  const wrongTenseIdxs = [...new Set(
+    quizState.questions.filter((_,i)=>!quizState.answers[i]).map(q=>q.ti)
+  )];
+  const wrongTenses = wrongTenseIdxs.map(i=>TENSES[i]);
+  // Save to history
+  const today = todayStr();
+  S.quizHistory.push({date:today,score,total,elapsed,wrongTenses});
+  save();
+  renderQuizResults(score,total,elapsed,wrongTenses);
+  if(quizState.onDone) quizState.onDone(score,total,elapsed,quizState.questions,quizState.answers);
+}
+
+function renderQuizResults(score,total,elapsed,wrongTenses){
+  document.getElementById('quiz-active').style.display='none';
+  document.getElementById('quiz-results').style.display='block';
+  const m=Math.floor(elapsed/60), s=elapsed%60;
+  const timeStr=`${m}p ${s}s`;
+  let msg='';
+  if(score===total && elapsed<120) msg='🏆 Trời ơi! Thy Thy làm vừa nhanh vừa đúng hết luôn! Đỉnh của chóp!';
+  else if(score===total) msg='🌟 Đúng hết rồi! Thy Thy giỏi quá!';
+  else if(score>=16) msg='🎉 Làm tốt lắm! Gần hoàn hảo rồi!';
+  else if(score>=12) msg='💪 Khá lắm! Luyện thêm một chút nữa nhé!';
+  else msg='📚 Cố lên! Đọc lại lý thuyết rồi thử lại nhé!';
+
+  const reviewHTML = quizState.questions.map((q,i)=>{
+    const correct = quizState.answers[i];
+    const disp = q.alt?`${q.a} / ${q.alt}`:q.a;
+    return `<div class="review-item">
+      <span class="${correct?'badge-correct':'badge-wrong'}">${correct?'✅ Đúng':'❌ Sai'}</span>
+      <span style="font-size:12px;color:#b04070;margin-left:6px">${TENSES[q.ti]}</span>
+      <div style="margin-top:4px;font-size:13px">${q.q}</div>
+      ${!correct?`<div style="font-size:12px;color:#e06060;margin-top:2px">Câu của bạn: ${quizState.questions[i]._userAns||''}</div>`:''}
+      <div style="font-size:12px;color:#27500a;margin-top:2px">✓ ${disp}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('quiz-results').innerHTML = `
+    <div class="card" style="margin-top:10px;text-align:center">
+      <div class="score-big">${score}/${total}</div>
+      <div class="score-label">Thời gian: ${timeStr}</div>
+      <div style="font-size:15px;font-weight:600;margin-top:8px;color:#b04070">${msg}</div>
+      ${wrongTenses.length?`<div style="margin-top:10px;font-size:13px;color:#666">Cần xem lại: <strong style="color:#b04070">${wrongTenses.join(', ')}</strong></div>`:''}
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:10px;color:#b04070">Chi tiết từng câu</div>
+      ${reviewHTML}
+    </div>
+    <div style="padding:0 12px 12px">
+      <button class="btn-primary" onclick="resetQuiz()">Làm Quiz khác 🔄</button>
+    </div>
+  `;
+}
+
+function resetQuiz(){
+  document.getElementById('quiz-home').style.display='block';
+  document.getElementById('quiz-active').style.display='none';
+  document.getElementById('quiz-results').style.display='none';
+  renderDashboard();
+}
+
+// ═══ THEORY ═══
+let theoryFilter = 'all';
+function filterTheory(f, btn){
+  theoryFilter = f;
+  document.querySelectorAll('#theory-subtabs .sub-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderTheory();
+}
+
+function renderTheory(){
+  const list = document.getElementById('theory-list');
+  if(theoryFilter==='verbs'){
+    list.innerHTML = renderVerbsTheory();
+    return;
+  }
+  const items = THEORY.filter(t=>theoryFilter==='all'||t.group===theoryFilter);
+  list.innerHTML = items.map((t,idx)=>{
+    const groupClass = `group-${t.group}`;
+    const whenItems = S.lang==='vi' ? t.viWhen : t.enWhen;
+    const whenHTML = whenItems.map(w=>`<li style="margin-bottom:3px">${w}</li>`).join('');
+    const signals = t.signals.map(s=>`<span class="chip">${s}</span>`).join('');
+    const formulaLines = t.formula.split('\n').map(l=>`<div>${l}</div>`).join('');
+    const mistakeBox = t.mistake?`<div class="mistake-box">⚠️ ${t.mistake}</div>`:'';
+    return `<div class="card ${groupClass}" style="padding:0;margin:8px 12px">
+      <div class="collapsible-header" onclick="toggleCollapse('th${idx}')">
+        <div>
+          <div style="font-size:15px;font-weight:700">${t.name}</div>
+          <div style="font-size:12px;color:#888">${t.vn}</div>
+        </div>
+        <span class="arrow" id="arr-th${idx}">▼</span>
+      </div>
+      <div class="collapsible-body" id="th${idx}">
+        <div style="margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:#b04070;margin-bottom:4px">CÔNG THỨC</div>
+          <div class="formula-box">${formulaLines}</div>
+        </div>
+        ${t.agree?`<div style="margin-bottom:8px;font-size:12px;background:#faeeda;padding:6px 8px;border-radius:6px"><strong>Agreement:</strong> ${t.agree}</div>`:''}
+        <div style="margin-bottom:8px;font-size:12px"><strong>Dạng động từ:</strong> <span class="badge-verb">${t.verbForm}</span></div>
+        <div style="margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:#b04070;margin-bottom:4px">KHI NÀO DÙNG ${S.lang==='vi'?'🇻🇳':'🇬🇧'}</div>
+          <ul style="padding-left:16px;font-size:13px;color:#444;line-height:1.7">${whenHTML}</ul>
+        </div>
+        <div style="margin-bottom:8px">
+          <div style="font-size:11px;font-weight:700;color:#b04070;margin-bottom:4px">DẤU HIỆU NHẬN BIẾT</div>
+          <div>${signals}</div>
+        </div>
+        ${mistakeBox}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderVerbsTheory(){
+  return `<div class="card" style="margin:8px 12px">
+    <div style="font-weight:700;color:#b04070;margin-bottom:10px">Quy tắc động từ</div>
+    <div style="font-size:13px;line-height:2">
+      <div><span class="badge-verb">V1</span> Nguyên mẫu — dùng với Simple Present (I/You/We/They)</div>
+      <div><span class="badge-verb">V2</span> Quá khứ đơn — dùng với Simple Past</div>
+      <div><span class="badge-verb">V3</span> Quá khứ phân từ — dùng với have/has/had + V3</div>
+      <div><span class="badge-verb">V-ing</span> Hiện tại phân từ — dùng với am/is/are/was/were</div>
+    </div>
+    <div class="mistake-box" style="margin-top:10px">
+      ⭐ Regular: thêm -ed | Irregular: học thuộc lòng (không có quy tắc!)
+    </div>
+    <div style="margin-top:12px;font-size:13px;font-weight:700;color:#b04070">Quy tắc thêm -ed/-ing</div>
+    <table style="margin-top:6px">
+      <tr><th>Trường hợp</th><th>-ed</th><th>-ing</th></tr>
+      <tr><td>Thông thường</td><td>+ed: walk→walked</td><td>+ing: walk→walking</td></tr>
+      <tr><td>Tận cùng -e</td><td>+d: love→loved</td><td>bỏ e+ing: love→loving</td></tr>
+      <tr><td>1 phụ âm + nguyên âm</td><td>gấp đôi: stop→stopped</td><td>gấp đôi: stop→stopping</td></tr>
+      <tr><td>Tận cùng -y (phụ âm)</td><td>y→i+ed: study→studied</td><td>+ing: study→studying</td></tr>
+    </table>
+    <div style="margin-top:10px;font-size:13px;font-weight:700;color:#b04070">He/She/It → thêm -s/-es</div>
+    <table style="margin-top:6px">
+      <tr><th>Trường hợp</th><th>Ví dụ</th></tr>
+      <tr><td>Thông thường</td><td>play→plays, eat→eats</td></tr>
+      <tr><td>-s/-sh/-ch/-x/-o</td><td>go→goes, watch→watches</td></tr>
+      <tr><td>Phụ âm + -y</td><td>study→studies, fly→flies</td></tr>
+    </table>
+  </div>`;
+}
+
+function toggleCollapse(id){
+  const body = document.getElementById(id);
+  const arr = document.getElementById('arr-'+id);
+  body.classList.toggle('open');
+  if(arr) arr.classList.toggle('open');
+}
+
+// ═══ VERBS TAB ═══
+let verbTab = 'regular';
+function showVerbTab(tab, btn){
+  verbTab = tab;
+  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('verb-regular').style.display = tab==='regular'?'block':'none';
+  document.getElementById('verb-irregular').style.display = tab==='irregular'?'block':'none';
+}
+
+function renderVerbs(){
+  renderRegularVerbs();
+  renderIrregularVerbs();
+}
+
+function renderRegularVerbs(){
+  const el = document.getElementById('verb-regular');
+  el.innerHTML = `
+    <div class="card" style="margin-top:8px">
+      <div style="font-size:15px;font-weight:700;color:#27500a;margin-bottom:6px">✅ Động từ có quy tắc</div>
+      <div class="formula-box" style="margin-bottom:10px">Công thức: V1 + <strong>ed</strong> = V2 = V3. Đơn giản thôi!</div>
+      <table>
+        <tr><th>V1</th><th>V2</th><th>V3</th><th>Nghĩa</th></tr>
+        ${REGULAR_VERBS.map(v=>`<tr><td style="font-weight:600;color:#27500a">${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td style="color:#888">${v[3]}</td></tr>`).join('')}
+      </table>
+    </div>`;
+}
+
+let irrSearch = '';
+function renderIrregularVerbs(){
+  const starred = S.verbsStarred||[];
+  const filtered = IRREGULAR_VERBS.filter(v=>
+    !irrSearch || v[0].includes(irrSearch)||v[1].includes(irrSearch)||v[2].includes(irrSearch)||v[3].includes(irrSearch)
+  );
+  const el = document.getElementById('verb-irregular');
+  el.innerHTML = `
+    <div class="card" style="margin-top:8px">
+      <div style="font-size:15px;font-weight:700;color:#e06060;margin-bottom:4px">⚡ Động từ bất quy tắc</div>
+      <div style="font-size:12px;color:#666;margin-bottom:10px">Thy Thy biết ${starred.length}/${IRREGULAR_VERBS.length} từ! ⭐</div>
+      <div class="prog-track" style="margin-bottom:10px"><div class="prog-fill" style="width:${Math.round(starred.length/IRREGULAR_VERBS.length*100)}%"></div></div>
+      <input class="search-input" placeholder="🔍 Tìm động từ..." oninput="irrSearch=this.value.toLowerCase();renderIrregularVerbs()" value="${irrSearch}">
+      <table>
+        <tr><th>⭐</th><th>V1</th><th>V2</th><th>V3</th><th>Nghĩa</th></tr>
+        ${filtered.map(v=>{
+          const isStarred = starred.includes(v[0]);
+          return `<tr>
+            <td><button class="star-btn ${isStarred?'starred':''}" onclick="toggleStar('${v[0]}')">${isStarred?'⭐':'☆'}</button></td>
+            <td style="font-weight:700;color:#b04070">${v[0]}</td>
+            <td style="color:#e06060">${v[1]}</td>
+            <td style="color:#27500a">${v[2]}</td>
+            <td style="color:#888;font-size:12px">${v[3]}</td>
+          </tr>`;
+        }).join('')}
+      </table>
+    </div>
+    <div style="padding:0 12px 12px">
+      <button class="btn-secondary" onclick="startVerbDrill()" style="width:100%;margin-top:4px">V1→V2→V3 Drill ⚡</button>
+    </div>`;
+}
+
+function toggleStar(v1){
+  const starred = S.verbsStarred||[];
+  const idx = starred.indexOf(v1);
+  if(idx>=0) starred.splice(idx,1);
+  else starred.push(v1);
+  S.verbsStarred = starred;
+  save();
+  renderIrregularVerbs();
+}
+
+let drillState = null;
+function startVerbDrill(){
+  const pool = [...IRREGULAR_VERBS].sort(()=>Math.random()-.5).slice(0,10);
+  drillState = {pool, current:0, score:0};
+  renderDrillQuestion();
+}
+
+function renderDrillQuestion(){
+  if(!drillState || drillState.current>=drillState.pool.length){
+    const s=drillState.score;
+    showToast(`Drill xong! ${s}/10 đúng 🎯`);
+    drillState=null;
+    document.getElementById('verb-irregular').querySelector('.card').style.display='block';
+    return;
+  }
+  const v = drillState.pool[drillState.current];
+  const el = document.getElementById('verb-irregular');
+  el.innerHTML = `<div class="card" style="margin-top:8px">
+    <div style="font-size:14px;color:#b04070;font-weight:700;margin-bottom:8px">⚡ Verb Drill — Câu ${drillState.current+1}/10</div>
+    <div style="font-size:20px;font-weight:800;color:#333;margin-bottom:14px;text-align:center">${v[0]} (${v[3]})</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input id="drill-v2" class="q-input" placeholder="V2..." autocomplete="off" autocorrect="off" autocapitalize="off" style="flex:1">
+      <input id="drill-v3" class="q-input" placeholder="V3..." autocomplete="off" autocorrect="off" autocapitalize="off" style="flex:1">
+    </div>
+    <button class="btn-primary" onclick="checkDrill('${v[0]}','${v[1]}','${v[2]}')">Kiểm tra ✓</button>
+    <div id="drill-fb" style="margin-top:8px"></div>
+  </div>`;
+  document.getElementById('drill-v2').focus();
+}
+
+function checkDrill(v1,v2,v3){
+  const userV2 = (document.getElementById('drill-v2').value||'').trim().toLowerCase();
+  const userV3 = (document.getElementById('drill-v3').value||'').trim().toLowerCase();
+  const correctV2 = v2.split('/').map(x=>x.trim().toLowerCase());
+  const correctV3 = v3.split('/').map(x=>x.trim().toLowerCase());
+  const okV2 = correctV2.includes(userV2);
+  const okV3 = correctV3.includes(userV3);
+  if(okV2&&okV3) drillState.score++;
+  const fb = document.getElementById('drill-fb');
+  fb.innerHTML = `<div class="${okV2&&okV3?'q-feedback correct':'q-feedback wrong'}" style="display:block">
+    ${okV2?'✓':'✗'} V2: <strong>${v2}</strong> | ${okV3?'✓':'✗'} V3: <strong>${v3}</strong>
+  </div>`;
+  setTimeout(()=>{
+    drillState.current++;
+    renderDrillQuestion();
+  }, 1400);
+}
+
+// ═══ 100 DAYS ═══
+function renderDays(){
+  const ch = S.challenge;
+  const notStarted = document.getElementById('days-not-started');
+  const started = document.getElementById('days-started');
+  if(!ch.startDate){
+    notStarted.style.display='block';
+    started.style.display='none';
+    notStarted.innerHTML = `<div class="card" style="margin-top:12px;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">🏆</div>
+      <div style="font-size:20px;font-weight:800;color:#b04070;margin-bottom:8px">Thử thách 100 ngày</div>
+      <div style="font-size:14px;color:#666;line-height:1.7;margin-bottom:16px">
+        Mỗi ngày 20 câu ôn luyện.<br>
+        Cứ 5 ngày có 1 bài Quiz tổng hợp.<br>
+        Hoàn thành 100 ngày = Thy Thy thành thạo 12 thì tiếng Anh!
+      </div>
+      <button class="btn-primary" onclick="startChallenge()">Bắt đầu ngay! 🚀</button>
+    </div>`;
+  } else {
+    notStarted.style.display='none';
+    started.style.display='block';
+    renderDaysStarted();
+  }
+}
+
+function startChallenge(){
+  S.challenge.startDate = todayStr();
+  S.challenge.currentDay = 1;
+  S.challenge.todayDone = false;
+  save();
+  renderDays();
+}
+
+function renderDaysStarted(){
+  const ch = S.challenge;
+  const today = todayStr();
+  const diffFromStart = daysDiff(ch.startDate, today)||0;
+  const currentDay = Math.min(diffFromStart+1, 100);
+  // Update todayDone reset if new day
+  if(ch.lastPracticeDate && ch.lastPracticeDate!==today) {
+    ch.todayDone = false;
+  }
+  ch.currentDay = currentDay;
+  save();
+
+  const isQuizDay = currentDay%5===0;
+  const pct = Math.round(currentDay/100*100);
+
+  let todayCard = '';
+  if(!ch.todayDone){
+    todayCard = `<div class="card">
+      <div style="font-size:14px;font-weight:700;color:#333;margin-bottom:6px">Hôm nay: Ngày ${currentDay}</div>
+      ${isQuizDay?'<div style="background:#faeeda;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:13px;color:#633806">⭐ Quiz ngày! Bài đặc biệt hôm nay</div>':''}
+      <button class="btn-primary" onclick="startDailyPractice(${currentDay},${isQuizDay})">Bắt đầu bài ôn hôm nay 📝</button>
+    </div>`;
+  } else {
+    const d = ch.days[currentDay];
+    todayCard = `<div class="green-card">
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px">✅ Ngày ${currentDay} hoàn thành!</div>
+      ${d?`<div style="font-size:13px">Điểm: ${d.score}/${d.total} | Thời gian: ${Math.floor(d.elapsed/60)}p ${d.elapsed%60}s</div>`:''}
+    </div>`;
+  }
+
+  // Build grid
+  let gridHTML = '';
+  for(let i=1;i<=100;i++){
+    const d = ch.days[i];
+    let cls='day-cell day-future', content=i;
+    if(i<currentDay){
+      if(d&&d.practiced){
+        if(d.quizDay&&d.quizScore!=null) { cls='day-cell day-quiz-done'; content='🏆'; }
+        else { cls='day-cell day-done'; content='⭐'; }
+      } else { cls='day-cell day-missed'; content=i; }
+    } else if(i===currentDay){
+      cls='day-cell day-today'; content=i;
+    } else if(i%5===0) { cls='day-cell day-quiz-pending'; content=i; }
+    gridHTML += `<div class="${cls}" onclick="showDayDetail(${i})">${content}</div>`;
+  }
+
+  // Milestone badges
+  let milestone = '';
+  if(currentDay>=100) milestone='<div style="font-size:20px;text-align:center;padding:10px;color:#b04070;font-weight:800">🏆 HOÀN THÀNH 100 NGÀY! Thy Thy đã thành thạo 12 thì! CHỊ RẤT TỰ HÀO!</div>';
+  else if(currentDay>=75) milestone='<div class="tip-box" style="margin:8px 12px">🥇 3/4 chặng đường rồi! Gần đến đích rồi!</div>';
+  else if(currentDay>=50) milestone='<div class="tip-box" style="margin:8px 12px">🥈 Nửa đường rồi! Tiếp tục nhé!</div>';
+  else if(currentDay>=25) milestone='<div class="tip-box" style="margin:8px 12px">🥉 1/4 chặng đường! Giỏi lắm!</div>';
+
+  document.getElementById('days-started').innerHTML = `
+    <div class="card" style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:18px;font-weight:800;color:#b04070">Ngày ${currentDay} / 100</div>
+        <div style="font-size:13px;color:#888">🔥 ${ch.longestStreak||0} ngày dài nhất</div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:11px;color:#888;text-align:right;margin-top:2px">${pct}%</div>
+    </div>
+    ${todayCard}
+    ${milestone}
+    <div class="section-title">100 ngày tiến độ</div>
+    <div class="day-grid">${gridHTML}</div>
+    <div id="day-detail-card" style="display:none"></div>
+    <div style="height:12px"></div>
+  `;
+}
+
+function showDayDetail(day){
+  const ch = S.challenge;
+  const d = ch.days[day];
+  const el = document.getElementById('day-detail-card');
+  if(!el){ return; }
+  if(!d||!d.practiced){
+    el.style.display='none'; return;
+  }
+  el.style.display='block';
+  el.className='card';
+  el.style.margin='10px 12px';
+  const wrongHTML = (d.wrongItems||[]).map(w=>`
+    <div style="border-bottom:0.5px solid #f4c0d1;padding:6px 0;font-size:12px">
+      <div>${w.q}</div>
+      <div style="color:#e06060">Bạn: ${w.userAns||'-'}</div>
+      <div style="color:#27500a">✓ ${w.correct}</div>
+      ${w.errMsg?`<div style="color:#f0997b;font-size:11px">${w.errMsg}</div>`:''}
+    </div>
+  `).join('');
+  el.innerHTML = `
+    <div style="font-weight:700;color:#b04070;margin-bottom:6px">Ngày ${day} — ${vnDate(d.date)}</div>
+    <div style="font-size:13px;margin-bottom:8px">Điểm: <strong>${d.score}/${d.total}</strong> | Thời gian: ${Math.floor(d.elapsed/60)}p ${d.elapsed%60}s</div>
+    ${d.wrongItems&&d.wrongItems.length?`<div style="font-size:12px;font-weight:700;color:#e06060;margin-bottom:4px">Câu sai:</div>${wrongHTML}`:'<div style="color:#27500a;font-size:13px">✅ Không có câu sai!</div>'}
+    ${d.quizScore!=null?`<div style="margin-top:8px;background:#faeeda;border-radius:6px;padding:6px 10px;font-size:12px;color:#633806">⭐ Quiz ngày: ${d.quizScore}/20</div>`:''}
+  `;
+}
+
+let dailyState = null;
+function startDailyPractice(day, isQuizDay){
+  dailyState = {day, isQuizDay, phase:'practice'};
+  // Reuse quiz UI but save to challenge
+  const balanced = isQuizDay;
+  document.getElementById('tab-days').style.display='none';
+  document.getElementById('tab-quiz').style.display='block';
+  // Mark nav
+  document.getElementById('nav-days').classList.remove('active');
+  document.getElementById('nav-quiz').classList.add('active');
+  startQuiz(balanced, (score,total,elapsed,questions,answers)=>{
+    // Save to challenge
+    const wrongItems = questions.map((q,i)=>{
+      if(!answers[i]){
+        const inp = q._userAns||'';
+        return {q:q.q, correct:q.a, userAns:inp, errMsg:detectError(inp,q)};
+      }
+      return null;
+    }).filter(Boolean);
+    S.challenge.days[day] = {
+      date:todayStr(), practiced:true, score, total, elapsed,
+      wrongItems, quizDay:isQuizDay, quizScore:null
+    };
+    S.challenge.todayDone = true;
+    S.challenge.lastPracticeDate = todayStr();
+    // Update longest streak
+    let streak=0;
+    for(let i=day;i>=1;i--){
+      if(S.challenge.days[i]&&S.challenge.days[i].practiced) streak++;
+      else break;
+    }
+    if(streak>=(S.challenge.longestStreak||0)) S.challenge.longestStreak=streak;
+    save();
+    // Show daily results then switch back
+    setTimeout(()=>{
+      switchTab('days');
+      document.getElementById('tab-quiz').style.display='none';
+    }, 300);
+  });
+}
+
+// ═══ CALENDAR ═══
+function renderCalendar(){
+  const today = todayStr();
+  const todayD = new Date(today+'T00:00:00');
+  const days = [];
+  for(let i=13;i>=0;i--){
+    const d = new Date(todayD);
+    d.setDate(d.getDate()-i);
+    days.push(d.toISOString().split('T')[0]);
+  }
+
+  const studied = new Set();
+  S.quizHistory.forEach(h=>studied.add(h.date));
+  if(S.challenge&&S.challenge.days){
+    Object.entries(S.challenge.days).forEach(([,d])=>{ if(d&&d.date) studied.add(d.date); });
+  }
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = days.map(dateStr=>{
+    const d = new Date(dateStr+'T00:00:00');
+    const dayNum = d.getDate();
+    const isToday = dateStr===today;
+    const wasStudied = studied.has(dateStr);
+    let cls = 'cal-cell';
+    if(wasStudied) cls+=' studied';
+    if(isToday) cls+=' today-cal';
+    return `<div class="${cls}" onclick="showCalDetail('${dateStr}')">
+      <div class="cal-day-num">${dayNum}</div>
+      ${wasStudied?'<div style="font-size:9px">⭐</div>':''}
+    </div>`;
+  }).join('');
+
+  const str = S.streak||0;
+  const strEl = document.getElementById('streak-cal');
+  strEl.textContent = str>0?`🔥 ${str} ngày liên tiếp!`:'Bắt đầu chuỗi học hôm nay!';
+}
+
+function showCalDetail(dateStr){
+  const sessions = S.quizHistory.filter(h=>h.date===dateStr);
+  const chalDay = S.challenge&&S.challenge.days?
+    Object.values(S.challenge.days).find(d=>d&&d.date===dateStr):null;
+  const el = document.getElementById('cal-detail');
+  if(!sessions.length && !chalDay){ el.style.display='none'; return; }
+  el.style.display='block';
+  const vnD = vnDate(dateStr);
+  let html = `<div style="font-weight:700;color:#b04070;margin-bottom:8px">${vnD}</div>`;
+  sessions.forEach((s,i)=>{
+    const m=Math.floor(s.elapsed/60),sec=s.elapsed%60;
+    html+=`<div style="font-size:13px;border-bottom:0.5px solid #f4c0d1;padding:4px 0">Lượt ${i+1} — ${s.score}/${s.total} — ${m}p ${sec}s</div>`;
+  });
+  if(chalDay){
+    const m=Math.floor(chalDay.elapsed/60),sec=chalDay.elapsed%60;
+    html+=`<div style="font-size:13px;padding:4px 0;color:#b04070">100 ngày: ${chalDay.score}/${chalDay.total} — ${m}p ${sec}s</div>`;
+  }
+  el.innerHTML = html;
+}
+
+// ═══ TIME TRACKING ═══
+setInterval(()=>{
+  S.totalMin = (S.totalMin||0)+1;
+  save();
+},60000);
+
+// ═══ TOAST ═══
+let toastTimer=null;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.style.display='block';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ el.style.display='none'; },6000);
+}
+
+// ═══ INIT ═══
+function init(){
+  loadStorage();
+  updateStreak();
+  // Lang buttons
+  document.getElementById('btn-en').className='lang-btn'+(S.lang!=='vi'?' active':'');
+  document.getElementById('btn-vi').className='lang-btn'+(S.lang==='vi'?' active':'');
+  renderDashboard();
+  renderVerbs();
+  // Quiz input: submit on Enter
+  document.getElementById('q-input').addEventListener('keydown',e=>{
+    if(e.key==='Enter') document.getElementById('q-btn').click();
+  });
+}
+
+init();
+</script>
+</body>
+</html>
